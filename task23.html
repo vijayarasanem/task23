@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creative DOM Manipulation</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            padding: 50px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            background: #ff7e5f;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #feb47b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2 id="title">Hello Vijay 👋</h2>
+        <p id="para">This is the original paragraph.</p>
+
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="changeStyle()">Change Style</button>
+        <button onclick="changeParagraph()">Change Paragraph</button>
+        <button onclick="changeColorSize()">Change Color & Size</button>
+    </div>
+
+    <script>
+        // 1. Change text using getElementById
+        function changeText() {
+            document.getElementById("title").innerText = "Text Changed Successfully 😎";
+        }
+        // 2. Select element and change style
+        function changeStyle() {
+            let box = document.querySelector(".box");
+            box.style.background = "rgba(0, 0, 0, 0.6)";
+            box.style.border = "2px solid yellow";
+        }
+        // 3. Change paragraph content
+        function changeParagraph() {
+            document.getElementById("para").innerHTML = "🔥 Paragraph content updated with new message!";
+        }
+        // 4. Change color and font size
+        function changeColorSize() {
+            let text = document.getElementById("title");
+            text.style.color = "yellow";
+            text.style.fontSize = "40px";
+        }
+    </script>
+</body>
+</html>
